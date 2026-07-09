@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PulseDesk | Business Dashboard Demo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <section id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <div class="brand-row">
+        <div class="brand-mark">P</div>
+        <div>
+          <h1>PulseDesk</h1>
+          <p>Business OS Demo</p>
+        </div>
+      </div>
+      <h2>Sign in to the demo dashboard</h2>
+      <p class="muted">Use the demo credentials below to explore the frontend business app.</p>
+      <div class="demo-box">
+        <span>Username: <strong>test</strong></span>
+        <span>Password: <strong>test</strong></span>
+      </div>
+      <form id="loginForm">
+        <label>Username</label>
+        <input id="username" type="text" value="test" autocomplete="username" />
+        <label>Password</label>
+        <input id="password" type="password" value="test" autocomplete="current-password" />
+        <p id="loginError" class="error"></p>
+        <button type="submit">Enter Dashboard</button>
+      </form>
+    </div>
+  </section>
+
+  <main id="app" class="app hidden">
+    <aside class="sidebar">
+      <div class="brand-row sidebar-brand">
+        <div class="brand-mark">P</div>
+        <div>
+          <h1>PulseDesk</h1>
+          <p>Business OS</p>
+        </div>
+      </div>
+      <nav>
+        <button class="nav-link active" data-page="dashboard">Dashboard</button>
+        <button class="nav-link" data-page="analytics">Analytics</button>
+        <button class="nav-link" data-page="customers">Customers</button>
+        <button class="nav-link" data-page="projects">Projects</button>
+        <button class="nav-link" data-page="invoices">Invoices</button>
+        <button class="nav-link" data-page="calendar">Calendar</button>
+        <button class="nav-link" data-page="assistant">AI Assistant</button>
+      </nav>
+      <div class="sidebar-note">
+        <strong>Demo features</strong>
+        <p>LocalStorage login, charts, search, drag/drop, forms, and an AI-style assistant.</p>
+      </div>
+    </aside>
+
+    <section class="workspace">
+      <header class="topbar">
+        <div>
+          <p class="welcome">Welcome back, <span id="userLabel">test</span></p>
+          <h2 id="pageTitle">Dashboard</h2>
+        </div>
+        <div class="top-actions">
+          <button id="themeBtn" class="top-btn">Dark</button>
+          <button id="notifyBtn" class="top-btn bell">🔔 <span>3</span></button>
+          <button id="logoutBtn" class="logout">Logout</button>
+        </div>
+        <div id="notifications" class="notifications hidden">
+          <div class="notification"><strong>Invoice paid</strong><p>Blue Oak Cafe paid $1,200.</p></div>
+          <div class="notification"><strong>New lead</strong><p>Crystal Clean requested a quote.</p></div>
+          <div class="notification"><strong>Task due</strong><p>Send landing page revision today.</p></div>
+        </div>
+      </header>
+
+      <section id="dashboard" class="page active-page">
+        <div class="stats-grid">
+          <article class="stat-card"><p>Today Revenue</p><h3 data-count="1840">$0</h3><span>+12.8%</span></article>
+          <article class="stat-card"><p>Monthly Revenue</p><h3 data-count="28450">$0</h3><span>+18.2%</span></article>
+          <article class="stat-card"><p>Active Customers</p><h3 data-count="128">0</h3><span>+24 new</span></article>
+          <article class="stat-card"><p>Open Tasks</p><h3 data-count="17">0</h3><span>5 urgent</span></article>
+        </div>
+        <div class="grid-two">
+          <article class="panel large-panel"><div class="panel-head"><div><p class="eyebrow-app">Revenue</p><h2>12 Month Sales Trend</h2></div><span class="pill">Live demo</span></div><canvas id="revenueChart"></canvas></article>
+          <article class="panel"><div class="panel-head"><div><p class="eyebrow-app">Breakdown</p><h2>Sales by Service</h2></div></div><canvas id="serviceChart"></canvas></article>
+        </div>
+        <div class="insight-grid">
+          <div class="mini-insight"><strong>Top service</strong><span>Website Design</span><p>42% of revenue</p></div>
+          <div class="mini-insight"><strong>Best channel</strong><span>Google Search</span><p>31 leads this month</p></div>
+          <div class="mini-insight"><strong>Close rate</strong><span>64%</span><p>Up 9% from last month</p></div>
+        </div>
+      </section>
+
+      <section id="analytics" class="page">
+        <div class="grid-two"><article class="panel"><div class="panel-head"><div><p class="eyebrow-app">Weekly</p><h2>Sales This Week</h2></div></div><canvas id="weeklyChart"></canvas></article><article class="panel"><div class="panel-head"><div><p class="eyebrow-app">Customers</p><h2>New vs Returning</h2></div></div><canvas id="customerChart"></canvas></article></div>
+      </section>
+
+      <section id="customers" class="page">
+        <article class="panel"><div class="panel-head"><div><p class="eyebrow-app">CRM</p><h2>Customer Directory</h2></div><input id="customerSearch" class="search-input" placeholder="Search customers..." /></div><div class="table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Last Contact</th><th>Status</th></tr></thead><tbody id="customerTable"></tbody></table></div></article>
+      </section>
+
+      <section id="projects" class="page">
+        <div class="kanban-grid"><div class="kanban-col" data-col="lead"><h3>New Leads</h3><div class="kanban-card" draggable="true">Cleaning company website</div><div class="kanban-card" draggable="true">Cafe menu redesign</div></div><div class="kanban-col" data-col="progress"><h3>In Progress</h3><div class="kanban-card" draggable="true">Barber booking landing page</div></div><div class="kanban-col" data-col="done"><h3>Completed</h3><div class="kanban-card" draggable="true">Restaurant SEO update</div></div></div>
+      </section>
+
+      <section id="invoices" class="page">
+        <article class="panel"><div class="panel-head"><div><p class="eyebrow-app">Billing</p><h2>Create Invoice</h2></div></div><form id="invoiceForm" class="form-grid"><input class="form-input" placeholder="Client name" required><input class="form-input" placeholder="Service" required><input class="form-input" type="number" placeholder="Amount" required><button class="primary-btn">Add Invoice</button></form><div id="invoiceList" class="invoice-list"></div></article>
+      </section>
+
+      <section id="calendar" class="page">
+        <article class="panel"><div class="panel-head"><div><p class="eyebrow-app">Schedule</p><h2>July Appointments</h2></div></div><div class="calendar-grid" id="calendarGrid"></div></article>
+      </section>
+
+      <section id="assistant" class="page">
+        <article class="panel assistant-panel"><div class="panel-head"><div><p class="eyebrow-app">AI Assistant</p><h2>Business Insights Chat</h2></div></div><div id="chatBox" class="chat-box"><div class="chat ai">Ask me about revenue, customers, leads, or tasks.</div></div><div class="prompt-grid"><button class="ai-prompt">How were sales this month?</button><button class="ai-prompt">What should I prioritize?</button><button class="ai-prompt">Summarize customer activity</button></div><form id="chatForm" class="chat-form"><input id="chatInput" class="form-input" placeholder="Ask a business question..."><button class="primary-btn">Send</button></form></article>
+      </section>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
